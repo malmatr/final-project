@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Auth App</title>
+  </head>
+  <body>
+    <h2>Signup</h2>
+    <input id="signupEmail" placeholder="Email" />
+    <input id="signupPassword" type="password" placeholder="Password" />
+    <button onclick="signup()">Signup</button>
+
+    <h2>Login</h2>
+    <input id="loginEmail" placeholder="Email" />
+    <input id="loginPassword" type="password" placeholder="Password" />
+    <button onclick="login()">Login</button>
+
+    <script>
+      const API = "http://localhost:5000/api/auth";
+
+      async function signup() {
+        const res = await fetch(`${API}/signup`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: signupEmail.value,
+            password: signupPassword.value,
+          }),
+        });
+
+        alert(await res.text());
+      }
+
+      async function login() {
+        const res = await fetch(`${API}/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: loginEmail.value,
+            password: loginPassword.value,
+          }),
+        });
+
+        const data = await res.json();
+        alert("Token: " + data.token);
+      }
+    </script>
+  </body>
+</html>
